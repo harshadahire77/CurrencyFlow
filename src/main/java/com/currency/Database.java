@@ -130,7 +130,8 @@ public class Database {
                     String username = "clerk:" + UUID.randomUUID();
                     long id;
                     try (PreparedStatement ps = c.prepareStatement(
-                            "INSERT INTO users (username, password_hash) VALUES (?, ?)", new int[]{1})) {
+                            "INSERT INTO users (username, password_hash) VALUES (?, ?)",
+                            new String[]{c.getMetaData().storesUpperCaseIdentifiers() ? "ID" : "id"})) {
                         ps.setString(1, username);
                         // Legacy password authentication is disabled in Main.java.
                         ps.setString(2, "!CLERK_ONLY!");
