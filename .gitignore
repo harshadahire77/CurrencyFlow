@@ -1,0 +1,33 @@
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Java and Maven
+target/
+*.class
+*.jar
+
+# Local database
+data/
+data-backup*/
+*.mv.db
+*.trace.db
+
+# IDE configuration
+.vscode/
+.idea/
+
+# Logs
+*.log
+
+# Backups
+*backup*/
+
+# Operating system
+.DS_Store
+Thumbs.db
+
+# Vercel
+.vercel/
+workspace-backup.js

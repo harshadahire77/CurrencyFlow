@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  <link rel="stylesheet" href="style.css">
+<title>Sign In — CurrencyFlow</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23468de0'/%3E%3Cpath d='M6 11H25M20 6L25 11L20 16M26 21H7M12 16L7 21L12 26' fill='none' stroke='white' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+</head>
+<body class="center">
+  <main class="card auth">
+    <h1>Currency Converter</h1>
+    <p class="sub">Login to save history and favourite pairs</p>
+
+    <div class="tabs">
+      <button type="button" id="tabLogin" class="tab active">Login</button>
+      <button type="button" id="tabRegister" class="tab">Register</button>
+    </div>
+
+    <form id="authForm" autocomplete="on">
+      <label for="username">Username</label>
+      <input type="text" id="username" name="username" autocomplete="username" required>
+
+      <label for="password" class="spaced">Password</label>
+      <input type="password" id="password" name="password" autocomplete="current-password" required>
+
+      <button type="submit" id="submitBtn" class="primary spaced">Login</button>
+    </form>
+
+    <div id="error" class="error" hidden></div>
+    <p class="muted center-text"><a href="index.html">Continue without login</a></p>
+  </main>
+
+  <script src="login.js"></script>
+</body>
+</html>

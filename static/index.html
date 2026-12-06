@@ -1,0 +1,875 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    
+
+    <script src="theme.js"></script>
+    <link rel="stylesheet" href="modern.css">
+
+    <style>
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: var(--bg);
+            border-bottom: 1px solid var(--line);
+        }
+
+        .site-header .nav {
+            width: min(1180px, calc(100% - 48px));
+            min-height: 68px;
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: center;
+        }
+
+        .site-header .brand {
+            font-size: 23px;
+            font-weight: 700;
+        }
+
+        .site-header .nav-links {
+            display: flex;
+            justify-content: center;
+            gap: 32px;
+        }
+
+        .site-header .nav-actions {
+            justify-content: flex-end;
+            gap: 14px;
+        }
+
+        .site-header .theme-toggle {
+            width: 40px;
+            height: 40px;
+            min-height: 40px;
+            border-radius: 50%;
+            padding: 0;
+        }
+
+        .landing-container {
+            width: min(1120px, calc(100% - 48px));
+            margin: auto;
+        }
+
+        .landing-hero {
+            position: relative;
+            isolation: isolate;
+            text-align: center;
+            padding: 100px 20px 155px;
+        }
+
+        .landing-hero::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            pointer-events: none;
+
+            background:
+                radial-gradient(
+                    ellipse at 35% 40%,
+                    rgba(238, 218, 166, 0.16),
+                    transparent 43%
+                ),
+                radial-gradient(
+                    ellipse at 65% 45%,
+                    rgba(164, 220, 231, 0.22),
+                    transparent 48%
+                );
+        }
+
+        :root[data-theme="dark"] .landing-hero::before {
+            background: radial-gradient(
+                ellipse at center,
+                #162c3e,
+                transparent 65%
+            );
+        }
+
+        .section-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border: 1px solid var(--line);
+            border-radius: 999px;
+            padding: 4px 13px;
+            font-size: 11px;
+            letter-spacing: 0.5px;
+        }
+
+        .landing-hero h1 {
+            font-size: clamp(40px, 5.5vw, 68px);
+            line-height: 1.08;
+            font-weight: 750;
+            letter-spacing: -3px;
+            margin: 32px 0 28px;
+        }
+
+        .highlight {
+            position: relative;
+            display: inline-block;
+        }
+
+        .highlight::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: -5px;
+            height: 6px;
+            background: #519df0;
+            transform: rotate(-1deg);
+            z-index: -1;
+        }
+
+        .landing-hero p {
+            max-width: 640px;
+            margin: auto;
+            color: var(--muted);
+            font-size: 18px;
+            line-height: 1.8;
+        }
+
+        .landing-actions {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-top: 35px;
+        }
+
+        .landing-actions .button {
+            min-width: 145px;
+        }
+
+        .landing-section {
+            padding: 65px 0;
+            scroll-margin-top: 90px;
+        }
+
+        .section-heading {
+            max-width: 620px;
+            margin: 0 auto 45px;
+            text-align: center;
+        }
+
+        .section-heading h2 {
+            font-size: clamp(28px, 4vw, 40px);
+            letter-spacing: -1.5px;
+            margin: 20px 0 14px;
+        }
+
+        .section-heading p {
+            color: var(--muted);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .feature-card {
+            border: 1px solid var(--line);
+            background: var(--surface);
+            border-radius: 12px;
+            padding: 28px;
+        }
+
+        .feature-card:hover {
+            border-color: var(--blue);
+        }
+
+        .feature-icon {
+            width: 44px;
+            height: 44px;
+            display: grid;
+            place-items: center;
+            background: var(--soft);
+            border: 1px solid var(--line);
+            border-radius: 9px;
+            color: var(--blue);
+        }
+
+        .feature-icon svg {
+            width: 23px;
+            height: 23px;
+        }
+
+        .feature-card h3 {
+            font-size: 18px;
+            margin: 18px 0 9px;
+        }
+
+        .feature-card p {
+            font-size: 14px;
+            color: var(--muted);
+            line-height: 1.75;
+        }
+
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 36px;
+        }
+
+        .step-card {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .step-number {
+            display: grid;
+            place-items: center;
+            width: 55px;
+            height: 55px;
+            margin: 0 auto 20px;
+            border: 1px solid var(--line);
+            border-radius: 50%;
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--blue);
+        }
+
+        .step-card h3 {
+            font-size: 19px;
+            margin: 0 0 12px;
+        }
+
+        .step-card p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .cta {
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            background: var(--soft);
+            padding: 65px 25px;
+            text-align: center;
+            margin: 55px 0 90px;
+        }
+
+        .cta h2 {
+            font-size: clamp(27px, 4vw, 38px);
+            margin-bottom: 16px;
+        }
+
+        .cta p {
+            color: var(--muted);
+        }
+
+        .landing-footer {
+            border-top: 1px solid var(--line);
+            padding: 45px 0 25px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 35px;
+        }
+
+        .footer-grid h4 {
+            margin: 0 0 15px;
+            font-size: 14px;
+        }
+
+        .footer-grid p {
+            color: var(--muted);
+            font-size: 14px;
+            max-width: 310px;
+            margin-top: 12px;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid var(--line);
+            padding-top: 20px;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+        @media (max-width: 800px) {
+
+            .site-header .nav {
+                grid-template-columns: 1fr auto;
+            }
+
+            .site-header .nav-links {
+                display: none;
+            }
+
+            .features-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .landing-hero {
+                padding: 80px 0 100px;
+            }
+        }
+
+        @media (max-width: 600px) {
+
+            .landing-container {
+                width: calc(100% - 32px);
+            }
+
+            .site-header .nav {
+                width: calc(100% - 28px);
+                gap: 8px;
+            }
+
+            .site-header .brand {
+                font-size: 18px;
+            }
+
+            .site-header .nav-actions {
+                gap: 7px;
+            }
+
+            .site-header .theme-toggle {
+                width: 34px;
+                height: 34px;
+                min-height: 34px;
+            }
+
+            .landing-hero h1 {
+                font-size: 40px;
+                letter-spacing: -1.5px;
+            }
+
+            .landing-hero p {
+                font-size: 15px;
+            }
+
+            .features-grid,
+            .steps-grid,
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .landing-section {
+                padding: 45px 0;
+            }
+        }
+
+    </style>
+
+<title>CurrencyFlow — Currency Converter</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23468de0'/%3E%3Cpath d='M6 11H25M20 6L25 11L20 16M26 21H7M12 16L7 21L12 26' fill='none' stroke='white' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+
+    <header class="site-header">
+
+        <div class="nav wrap">
+
+            <a href="/" class="brand">
+
+                <svg viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="2"
+                     stroke-linecap="round"
+                     stroke-linejoin="round">
+
+                    <path d="M3 7h18m-4-4 4 4-4 4"/>
+                    <path d="M21 17H3m4-4-4 4 4 4"/>
+
+                </svg>
+
+                CurrencyFlow
+
+            </a>
+
+            <nav class="nav-links">
+
+                <a href="/">Home</a>
+                <a href="#features">Features</a>
+                <a href="#how-it-works">How it works</a>
+
+            </nav>
+
+            <div class="nav-actions">
+
+                <button id="themeToggle"
+                        class="icon-button theme-toggle"
+                        type="button"
+                        aria-label="Switch theme">
+
+                    ☀
+
+                </button>
+
+                <button id="loginBtn"
+                        class="button primary signin-button"
+                        type="button"
+                        disabled>
+
+                    Sign in
+
+                </button>
+
+                <a id="dashboardLink"
+                   href="/dashboard.html"
+                   class="button primary"
+                   hidden>
+
+                    Dashboard
+
+                </a>
+
+                <div id="userButton" hidden></div>
+
+            </div>
+
+        </div>
+
+    </header>
+
+    <p id="authStatus"
+       class="notice wrap"
+       role="status"
+       hidden>
+    </p>
+
+    <main class="landing-container">
+
+        <!-- Hero -->
+
+        <section class="landing-hero">
+
+            <span class="section-label">
+
+                <span class="dot"></span>
+
+                GLOBAL CURRENCY EXCHANGE
+
+            </span>
+
+            <h1>
+
+                <span class="highlight">
+                    Currency exchange,
+                </span>
+
+                <br>
+
+                made simple.
+
+            </h1>
+
+            <p>
+
+                Convert currencies, explore exchange rate trends
+                and manage your currency activity in one
+                personal workspace.
+
+            </p>
+
+            <div class="landing-actions">
+
+                <button type="button"
+                        class="button primary"
+                        data-workspace-entry
+                        disabled>
+
+                    Get Started ↗
+
+                </button>
+
+                <a href="#features"
+                   class="button secondary">
+
+                    Explore Features
+
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- Key Features -->
+
+        <section id="features" class="landing-section">
+
+            <div class="section-heading">
+
+                <span class="section-label">
+                    KEY FEATURES
+                </span>
+
+                <h2>Why Choose CurrencyFlow?</h2>
+
+                <p>
+
+                    Practical currency tools built for
+                    travellers, students and everyday use.
+
+                </p>
+
+            </div>
+
+            <div class="features-grid">
+
+                <article class="feature-card">
+
+                    <div class="feature-icon">
+
+                        <svg viewBox="0 0 24 24"
+                             fill="none"
+                             stroke="currentColor"
+                             stroke-width="1.8">
+
+                            <path d="M3 7h18m-4-4 4 4-4 4"/>
+                            <path d="M21 17H3m4-4-4 4 4 4"/>
+
+                        </svg>
+
+                    </div>
+
+                    <h3>Currency Conversion</h3>
+
+                    <p>
+
+                        Convert between supported global currencies
+                        directly from your personal dashboard.
+
+                    </p>
+
+                </article>
+
+                <article class="feature-card">
+
+                    <div class="feature-icon">
+
+                        <svg viewBox="0 0 24 24"
+                             fill="none"
+                             stroke="currentColor"
+                             stroke-width="1.8">
+
+                            <path d="M3 3v18h18"/>
+                            <path d="m6 15 5-5 4 4 6-7"/>
+
+                        </svg>
+
+                    </div>
+
+                    <h3>Exchange Rate Trends</h3>
+
+                    <p>
+
+                        Explore historical exchange rates and
+                        understand changes in currency values.
+
+                    </p>
+
+                </article>
+
+                <article class="feature-card">
+
+                    <div class="feature-icon">
+
+                        <svg viewBox="0 0 24 24"
+                             fill="none"
+                             stroke="currentColor"
+                             stroke-width="1.8">
+
+                            <circle cx="12" cy="12" r="10"/>
+                            <ellipse cx="12" cy="12" rx="4" ry="10"/>
+                            <path d="M2 12h20"/>
+
+                        </svg>
+
+                    </div>
+
+                    <h3>Global Currencies</h3>
+
+                    <p>
+
+                        Access popular currencies including
+                        USD, INR, EUR, GBP and JPY.
+
+                    </p>
+
+                </article>
+
+                <article class="feature-card">
+
+                    <div class="feature-icon">
+
+                        <svg viewBox="0 0 24 24"
+                             fill="none"
+                             stroke="currentColor"
+                             stroke-width="1.8">
+
+                            <rect x="3" y="3" width="7" height="7" rx="1"/>
+                            <rect x="14" y="3" width="7" height="7" rx="1"/>
+                            <rect x="3" y="14" width="7" height="7" rx="1"/>
+                            <rect x="14" y="14" width="7" height="7" rx="1"/>
+
+                        </svg>
+
+                    </div>
+
+                    <h3>Personal Workspace</h3>
+
+                    <p>
+
+                        Access your currency tools and account
+                        settings from one organised dashboard.
+
+                    </p>
+
+                </article>
+
+                <article class="feature-card">
+
+                    <div class="feature-icon">
+
+                        <svg viewBox="0 0 24 24"
+                             fill="none"
+                             stroke="currentColor"
+                             stroke-width="1.8">
+
+                            <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/>
+                            <path d="m9 12 2 2 4-4"/>
+
+                        </svg>
+
+                    </div>
+
+                    <h3>Account Authentication</h3>
+
+                    <p>
+
+                        Sign in and manage your account
+                        using Clerk authentication.
+
+                    </p>
+
+                </article>
+
+                <article class="feature-card">
+
+                    <div class="feature-icon">
+
+                        <svg viewBox="0 0 24 24"
+                             fill="none"
+                             stroke="currentColor"
+                             stroke-width="1.8">
+
+                            <path d="M20.9 13.35A9 9 0 0 1 10.65 3.1A9 9 0 1 0 20.9 13.35Z"/>
+
+                        </svg>
+
+                    </div>
+
+                    <h3>Light and Dark Mode</h3>
+
+                    <p>
+
+                        Choose your preferred appearance.
+                        CurrencyFlow remembers your theme
+                        across sessions.
+
+                    </p>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- How It Works -->
+
+        <section id="how-it-works" class="landing-section">
+
+            <div class="section-heading">
+
+                <span class="section-label">
+                    SIMPLE PROCESS
+                </span>
+
+                <h2>How CurrencyFlow Works</h2>
+
+                <p>
+                    Get started in three simple steps.
+                </p>
+
+            </div>
+
+            <div class="steps-grid">
+
+                <article class="step-card">
+
+                    <div class="step-number">01</div>
+
+                    <h3>Create Your Account</h3>
+
+                    <p>
+
+                        Sign up using your email or an
+                        available social login provider.
+
+                    </p>
+
+                </article>
+
+                <article class="step-card">
+
+                    <div class="step-number">02</div>
+
+                    <h3>Open Your Workspace</h3>
+
+                    <p>
+
+                        Access your personal dashboard
+                        and choose the currency tool you need.
+
+                    </p>
+
+                </article>
+
+                <article class="step-card">
+
+                    <div class="step-number">03</div>
+
+                    <h3>Start Converting</h3>
+
+                    <p>
+
+                        Select your currencies, enter an amount
+                        and explore exchange rate information.
+
+                    </p>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- Call to Action -->
+
+        <section class="cta">
+
+            <h2>Your currencies. One workspace.</h2>
+
+            <p>
+
+                Create an account and start using CurrencyFlow.
+
+            </p>
+
+            <div class="landing-actions">
+
+                <button type="button"
+                        class="button primary"
+                        data-workspace-entry
+                        disabled>
+
+                    Get Started ↗
+
+                </button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+
+    <footer class="landing-footer">
+
+        <div class="landing-container">
+
+            <div class="footer-grid">
+
+                <div>
+
+                    <a href="/" class="brand">
+                        CurrencyFlow
+                    </a>
+
+                    <p>
+
+                        Currency exchange and rate information,
+                        designed for everyday use.
+
+                    </p>
+
+                </div>
+
+                <div>
+
+                    <h4>Product</h4>
+
+                    <div class="footer-links">
+
+                        <a href="#features">Features</a>
+                        <a href="#how-it-works">How it works</a>
+
+                    </div>
+
+                </div>
+
+                <div>
+
+                    <h4>Account</h4>
+
+                    <div class="footer-links">
+
+                        <a href="/dashboard.html">My workspace</a>
+                        <a href="/">Home</a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="footer-bottom">
+
+                © 2026 CurrencyFlow. All rights reserved.
+
+            </div>
+
+        </div>
+
+    </footer>
+
+    <script defer src="clerk-config.js"></script>
+    <script defer src="auth.js"></script>
+
+</body>
+
+</html>
