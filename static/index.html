@@ -377,6 +377,155 @@
 
 <title>CurrencyFlow — Currency Converter</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23468de0'/%3E%3Cpath d='M6 11H25M20 6L25 11L20 16M26 21H7M12 16L7 21L12 26' fill='none' stroke='white' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style id="cf-custom-footer">
+.cf-footer {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 48px 24px 0;
+    margin-top: 70px;
+    border-top: 1px solid rgba(128,128,128,.22);
+    background: transparent;
+    color: inherit;
+    text-align: left;
+}
+
+.cf-footer-container {
+    max-width: 1140px;
+    margin: auto;
+}
+
+.cf-footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 64px;
+    padding: 0 24px 50px;
+}
+
+.cf-footer-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 22px;
+    font-weight: 650;
+    color: inherit;
+    text-decoration: none;
+}
+
+.cf-footer-logo svg {
+    width: 26px;
+    height: 26px;
+    flex-shrink: 0;
+}
+
+.cf-footer-description {
+    max-width: 440px;
+    margin: 16px 0 24px;
+    font-size: 15px;
+    line-height: 1.75;
+    opacity: .7;
+}
+
+.cf-footer-socials {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+}
+
+.cf-footer-socials a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    color: inherit;
+    border-radius: 8px;
+}
+
+.cf-footer-socials svg {
+    display: block;
+    width: 20px !important;
+    height: 20px !important;
+    max-width: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.cf-footer-socials a:hover {
+    color: #519df0;
+    background: rgba(81,157,240,.08);
+}
+
+.cf-footer-column {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+}
+
+.cf-footer-column h3 {
+    margin: 0 0 8px;
+    font-size: 17px;
+    font-weight: 600;
+    color: inherit;
+}
+
+.cf-footer-column a {
+    color: inherit;
+    text-decoration: none;
+    font-size: 15px;
+    opacity: .7;
+}
+
+.cf-footer a:hover {
+    color: #519df0;
+    opacity: 1;
+}
+
+.cf-footer-bottom {
+    border-top: 1px solid rgba(128,128,128,.22);
+    padding: 30px 12px 36px;
+    text-align: center;
+    font-size: 13px;
+    line-height: 1.8;
+    opacity: .7;
+}
+
+.cf-footer-bottom a {
+    color: inherit;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.cf-footer a:focus-visible {
+    outline: 2px solid #519df0;
+    outline-offset: 4px;
+}
+
+@media (max-width: 768px) {
+    .cf-footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 30px;
+        padding: 0 0 32px;
+    }
+
+    .cf-footer-brand {
+        grid-column: 1 / -1;
+    }
+
+    .cf-footer {
+        padding: 36px 20px 0;
+    }
+
+    .cf-footer-socials a {
+        width: 44px;
+        height: 44px;
+    }
+}
+</style>
 </head>
 
 <body>
@@ -808,64 +957,102 @@
 
     <!-- Footer -->
 
-    <footer class="landing-footer">
+    <footer class="cf-footer">
+    <div class="cf-footer-container">
+        <div class="cf-footer-grid">
 
-        <div class="landing-container">
+            <div class="cf-footer-brand">
+                <a href="/" class="cf-footer-logo">
+                    <svg width="26" height="26" viewBox="0 0 24 24"
+                         fill="none" stroke="#519df0" stroke-width="2"
+                         stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M3 7h18l-5-5"/>
+                        <path d="M21 17H3l5 5"/>
+                    </svg>
+                    CurrencyFlow
+                </a>
 
-            <div class="footer-grid">
+                <p class="cf-footer-description">
+                    A modern currency exchange platform for
+                    currency conversion, exchange rate tracking
+                    and personal currency management.
+                </p>
 
-                <div>
+                <div class="cf-footer-socials">
 
-                    <a href="/" class="brand">
-                        CurrencyFlow
+                    <a href="https://github.com/harshadahire77"
+                       target="_blank" rel="noopener noreferrer"
+                       aria-label="GitHub" title="GitHub">
+                        <svg width="20" height="20" viewBox="0 0 24 24">
+                            <path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 6v-3.9a3.4 3.4 0 0 0-.9-2.6c3-.3 6.2-1.5 6.2-6.9A5.4 5.4 0 0 0 18.8 5a5 5 0 0 0-.1-3.6S17.5 1 15 2.9a13.4 13.4 0 0 0-7 0C5.5 1 4.3 1.4 4.3 1.4A5 5 0 0 0 4.2 5a5.4 5.4 0 0 0-1.5 3.7c0 5.3 3.2 6.5 6.2 6.8A3.4 3.4 0 0 0 8 18.1V22"/>
+                        </svg>
                     </a>
 
-                    <p>
+                    <a href="https://harshadahire.vercel.app/"
+                       target="_blank" rel="noopener noreferrer"
+                       aria-label="Portfolio" title="Portfolio">
+                        <svg width="20" height="20" viewBox="0 0 24 24">
+                            <path d="M13 5H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/>
+                            <path d="M15 3h6v6M10 14 21 3"/>
+                        </svg>
+                    </a>
 
-                        Currency exchange and rate information,
-                        designed for everyday use.
+                    <a href="https://www.linkedin.com/in/harshad-ahire/"
+                       target="_blank" rel="noopener noreferrer"
+                       aria-label="LinkedIn" title="LinkedIn">
+                        <svg width="20" height="20" viewBox="0 0 24 24">
+                            <rect x="3" y="9" width="4" height="12"/>
+                            <circle cx="5" cy="5" r="2"/>
+                            <path d="M11 21V9h4v2a4 4 0 0 1 7 3v7h-4v-7a1.5 1.5 0 0 0-3 0v7z"/>
+                        </svg>
+                    </a>
 
-                    </p>
-
-                </div>
-
-                <div>
-
-                    <h4>Product</h4>
-
-                    <div class="footer-links">
-
-                        <a href="#features">Features</a>
-                        <a href="#how-it-works">How it works</a>
-
-                    </div>
-
-                </div>
-
-                <div>
-
-                    <h4>Account</h4>
-
-                    <div class="footer-links">
-
-                        <a href="/dashboard.html">My workspace</a>
-                        <a href="/">Home</a>
-
-                    </div>
+                    <a href="https://x.com/Harshadahire05"
+                       target="_blank" rel="noopener noreferrer"
+                       aria-label="Twitter" title="Twitter">
+                        <svg width="20" height="20" viewBox="0 0 24 24">
+                            <path d="M4 3h4.5L20 21h-4.5L4 3ZM20 3 4 21"/>
+                        </svg>
+                    </a>
 
                 </div>
-
             </div>
 
-            <div class="footer-bottom">
+            <div class="cf-footer-column">
+                <h3>Product</h3>
+                <a href="/">Home</a>
+                <a href="/#features">Features</a>
+                <a href="/#how-it-works">How it works</a>
+                <a href="/dashboard.html">Dashboard</a>
+            </div>
 
-                © 2026 CurrencyFlow. All rights reserved.
+            <div class="cf-footer-column">
+                <h3>About</h3>
+                <a href="https://github.com/harshadahire77"
+                   target="_blank" rel="noopener noreferrer">GitHub</a>
 
+                <a href="https://harshadahire.vercel.app/"
+                   target="_blank" rel="noopener noreferrer">Portfolio</a>
+
+                <a href="https://www.linkedin.com/in/harshad-ahire/"
+                   target="_blank" rel="noopener noreferrer">LinkedIn</a>
+
+                <a href="https://x.com/Harshadahire05"
+                   target="_blank" rel="noopener noreferrer">Twitter</a>
             </div>
 
         </div>
 
-    </footer>
+        <div class="cf-footer-bottom">
+            &copy; 2026 CurrencyFlow. Created by
+            <a href="https://harshadahire.vercel.app/"
+               target="_blank" rel="noopener noreferrer">
+                Harshad Ahire
+            </a>
+            as a personal project.
+        </div>
+    </div>
+</footer>
 
     <script defer src="clerk-config.js"></script>
     <script defer src="auth.js"></script>
